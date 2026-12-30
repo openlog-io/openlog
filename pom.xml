@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Openlog annotation-based operation audit component
+
+  工程形态：单一 Maven 工程，依赖版本由公开 Spring Boot BOM 管理。
+    * 本仓库根目录即工程根目录（pom.xml / src / db 同级）
+    * 单一 Maven 工程，不拆子模块，分层以包体现（E5）
+    * 不设 parent，保持组件构建配置独立
+    * 依赖一律 <optional>true</optional>、一律不写 <version>（由 BOM 管）
+    * 唯一的版本点是下面 dependencyManagement 里 import 的 BOM 自身
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.openlog</groupId>
+  <artifactId>openlog</artifactId>
+  <version>0.0.1</version>
+  <packaging>jar</packaging>
+
+  <name>openlog</name>
+  <description>Annotation-based operation audit logging for Spring Boot 3 applications</description>
+  <url>https://github.com/qq675237434/openlog</url>
+  <scm>
+    <connection>scm:git:git://github.com/qq675237434/openlog.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/qq675237434/openlog.git</developerConnection>
+    <url>https://github.com/qq675237434/openlog</url>
+    <tag>HEAD</tag>
+  </scm>
+  <licenses>
+    <license>
+      <name>Openlog Non-Commercial Learning License 1.0</name>
+      <url>LICENSE</url>
+      <distribution>manual</distribution>
+    </license>
+  </licenses>
+
+  <!-- 不设 parent：见项目约束 E1 -->
+  <properties>
+    <!-- 不设 parent 后必须自行声明（项目约束 E3） -->
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- 供组件自己的测试夹具保留参数名（项目约束 §6.6 必要设置）；对使用方编译的方法无作用 -->
+    <maven.compiler.parameters>true</maven.compiler.parameters>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!--
+        唯一的版本点（项目约束 §2 口径 2）：<scope>import</scope> 的 BOM 必须写 <version>。
+        spring-framework 6.2.x —— 本工程对外承诺的编译基线。
+      -->
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>3.5.7</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+
+    <!-- ===== 编译期 API 依赖（项目约束 §2 依赖声明原则；一律 optional、一律不写 version）===== -->
+
+    <!-- 容器、ObjectProvider、@Bean / Condition（全组件） -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-context</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- Environment（读取 openlog.*）——注意它在 spring-core 而不在 spring-context，
+         按 E1"不得依赖隐式传递"必须显式声明 -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-core</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- SpEL 求值（openlog.resolver） -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-expression</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- @Aspect / @Around / ProceedingJoinPoint（openlog.interceptor）
+         注意：只声明窄依赖 aspectjweaver，禁止声明 spring-boot-starter-aop（会带入 logging 子树） -->
+    <dependency>
+      <groupId>org.aspectj</groupId>
+      <artifactId>aspectjweaver</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- HttpServletRequest（openlog.adapter.servlet 的 ServletClientIpResolver） -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-web</artifactId>
+      <optional>true</optional>
+    </dependency>
+    <dependency>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- @AutoConfiguration / @ConditionalOnClass（openlog.autoconfigure） -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-autoconfigure</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- 入参出参序列化与 fallback 单行 JSON（openlog.storage） -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- 诊断日志门面（全组件）——只引 API，禁止引入任何 provider / appender / 日志配置 -->
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- ===== 测试（test 作用域天然不向消费者传递，故不标 optional）===== -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+      <exclusions>
+        <!--
+          排除 starter-logging：它带入 logback-classic（外加 log4j-to-slf4j），
+          正面撞上项目约束禁用清单第 1 条"禁止引入 ch.qos.logback:logback-classic 或
+          任何第二个 SLF4J provider"。test 作用域虽不向消费者传递，但同一条禁令的立意
+          （禁用清单第 2 条正是为 starter-aop 带入 logging 子树而设）在这里同样适用：
+          本组件的日志由各宿主既有的 Log4j2 路由，测试无需任何 provider。
+          代价：测试里 SLF4J 无 provider（打印一条提示后 no-op）。因此"日志级别与文案"
+          的断言改为**注入 Logger 替身**断言（见 DeclarationValidator 的构造器），
+          不依赖任何具体日志实现——反而更稳。
+        -->
+        <exclusion>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-starter-logging</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!--
+        ===== 构建插件必须各自声明版本（无 parent 的必然结果）=====
+        不设 parent 就意味着 super POM 的插件版本会生效，而它们太旧：
+          * maven-compiler-plugin:3.1 不支持 maven.compiler.release（该参数 3.6 才加入），
+            会退回默认的 source/target 5 —— 在 JDK 21 上直接编译失败（验证）；
+          * maven-surefire-plugin:2.12.4 不认识 JUnit Platform —— mvn test 会一个测试都不跑。
+        因此这里显式钉版本。它们是"第二类版本点"，与依赖版本性质不同：
+        插件版本不影响产物契约，只影响构建行为，且**无法由 spring-boot-dependencies 代管**。
+      -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>
