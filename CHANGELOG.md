@@ -16,4 +16,4 @@
 - Removed private repository and deployment settings;
 - Replaced internal package and component names with the public `io.github.openlog.openlog` namespace;
 - Renamed the audit table to `openlog_audit_logs`;
-- Added a non-commercial learning license.
+- Added Apache License 2.0.

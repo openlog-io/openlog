@@ -1,10 +1,10 @@
 # openlog
 
-[GitHub Repository](https://github.com/qq675237434/openlog)
+[GitHub Repository](https://github.com/openlog-io/openlog)
 
 `openlog` 是一个面向 Spring Boot 3 的注解式操作日志组件。它通过 `@LogAudit` 拦截 Spring 容器管理的方法，将结构化操作记录写入数据库或本地文件。
 
-> **许可证限制**：本项目仅允许个人学习、研究和非商业评估使用。商业使用需要版权持有者的单独书面授权。详见 [LICENSE](LICENSE)。本项目不是 OSI 认证的标准开源许可证项目。
+> **许可证**：本项目基于 [Apache License 2.0](LICENSE) 发布，允许在遵守许可证条款的前提下使用、修改和分发。
 
 ## 功能
 
@@ -46,7 +46,7 @@ mvn clean package
 
 ```xml
 <dependency>
-    <groupId>io.github.openlog</groupId>
+    <groupId>io.github.openlog-io</groupId>
     <artifactId>openlog</artifactId>
     <version>0.0.1</version>
 </dependency>
@@ -61,8 +61,8 @@ mvn clean package
 ```java
 package com.example.application;
 
-import io.github.openlog.openlog.context.OpenLogHostDeclaration;
-import io.github.openlog.openlog.context.TraceIdSource;
+import io.github.openlogio.openlog.context.OpenLogHostDeclaration;
+import io.github.openlogio.openlog.context.TraceIdSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -101,9 +101,9 @@ public class OpenLogConfiguration {
 `businessType` 是由使用方定义的字符串，不再依赖预置枚举。建议使用稳定、可检索的值，例如 `TRADE_FLOW`。
 
 ```java
-import io.github.openlog.openlog.annotation.BusinessKey;
-import io.github.openlog.openlog.annotation.LogAudit;
-import io.github.openlog.openlog.annotation.OperationType;
+import io.github.openlogio.openlog.annotation.BusinessKey;
+import io.github.openlogio.openlog.annotation.LogAudit;
+import io.github.openlogio.openlog.annotation.OperationType;
 
 @LogAudit(
         operationType = OperationType.UPDATE,
@@ -203,13 +203,13 @@ maskInputFields = {"password", "idCard", "accessToken"}
 ## 公开 API 包名
 
 ```text
-io.github.openlog.openlog
+io.github.openlogio.openlog
 ```
 
 自动配置入口为：
 
 ```text
-io.github.openlog.openlog.autoconfigure.OpenLogAutoConfiguration
+io.github.openlogio.openlog.autoconfigure.OpenLogAutoConfiguration
 ```
 
 ## 可靠性和运维责任
@@ -238,4 +238,4 @@ mvn clean test
 
 ## 许可证
 
-本项目采用 [Openlog Non-Commercial Learning License 1.0](LICENSE)。该许可证允许学习、研究和非商业评估，但禁止未经书面授权的商业使用。发布前请由版权持有者和法律顾问确认许可证文本及适用范围。
+本项目采用 [Apache License 2.0](LICENSE)。

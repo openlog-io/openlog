@@ -15,25 +15,25 @@
 
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>io.github.openlog</groupId>
+  <groupId>io.github.openlog-io</groupId>
   <artifactId>openlog</artifactId>
   <version>0.0.1</version>
   <packaging>jar</packaging>
 
   <name>openlog</name>
   <description>Annotation-based operation audit logging for Spring Boot 3 applications</description>
-  <url>https://github.com/qq675237434/openlog</url>
+  <url>https://github.com/openlog-io/openlog</url>
   <scm>
-    <connection>scm:git:git://github.com/qq675237434/openlog.git</connection>
-    <developerConnection>scm:git:ssh://git@github.com/qq675237434/openlog.git</developerConnection>
-    <url>https://github.com/qq675237434/openlog</url>
+    <connection>scm:git:git://github.com/openlog-io/openlog.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/openlog-io/openlog.git</developerConnection>
+    <url>https://github.com/openlog-io/openlog</url>
     <tag>HEAD</tag>
   </scm>
   <licenses>
     <license>
-      <name>Openlog Non-Commercial Learning License 1.0</name>
-      <url>LICENSE</url>
-      <distribution>manual</distribution>
+      <name>Apache License 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+      <distribution>repo</distribution>
     </license>
   </licenses>
 
