@@ -52,7 +52,7 @@ mvn clean package
 </dependency>
 ```
 
-当前版本未配置自动发布到任何仓库。使用者可以从源码构建，或在组织自己的制品仓库中发布构建结果。
+当前版本尚未发布到 Maven Central。项目已配置 `Release` GitHub Actions workflow；在仓库 Secrets 中配置 `MAVEN_CENTRAL_USERNAME`、`MAVEN_CENTRAL_PASSWORD`、`MAVEN_GPG_PRIVATE_KEY` 和 `MAVEN_GPG_PASSPHRASE` 后，推送 `v*` tag 或手动触发 workflow 即可执行 Maven Central 发布。
 
 ## 快速接入
 

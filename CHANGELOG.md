@@ -9,7 +9,8 @@
 - Database, file, and combined write modes;
 - Input/output field masking;
 - Public build, security, contribution, and architecture documentation;
-- GitHub Actions build and test workflow.
+- GitHub Actions build and test workflow;
+- Maven Central release configuration and `Release` workflow.
 
 ### Changed
 
