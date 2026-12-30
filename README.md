@@ -1,6 +1,10 @@
 # openlog
 
-[GitHub Repository](https://github.com/openlog-io/openlog)
+[![CI](https://github.com/openlog-io/openlog/actions/workflows/ci.yml/badge.svg)](https://github.com/openlog-io/openlog/actions/workflows/ci.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.openlog-io/openlog.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/io.github.openlog-io/openlog/0.0.1)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
+[GitHub Repository](https://github.com/openlog-io/openlog) · [Issues](https://github.com/openlog-io/openlog/issues) · [Releases](https://github.com/openlog-io/openlog/releases)
 
 `openlog` 是一个面向 Spring Boot 3 的注解式操作日志组件。它通过 `@LogAudit` 拦截 Spring 容器管理的方法，将结构化操作记录写入数据库或本地文件。
 
@@ -52,7 +56,7 @@ mvn clean package
 </dependency>
 ```
 
-当前版本尚未发布到 Maven Central。项目已配置 `Release` GitHub Actions workflow；在仓库 Secrets 中配置 `MAVEN_CENTRAL_USERNAME`、`MAVEN_CENTRAL_PASSWORD`、`MAVEN_GPG_PRIVATE_KEY` 和 `MAVEN_GPG_PASSPHRASE` 后，推送 `v*` tag 或手动触发 workflow 即可执行 Maven Central 发布。
+当前版本 `0.0.1` 已发布到 [Maven Central](https://central.sonatype.com/artifact/io.github.openlog-io/openlog/0.0.1)。项目已配置 `Release` GitHub Actions workflow；后续推送 `v*` tag 或手动触发 workflow，即可按仓库中受控的 Actions Secrets 完成 Maven Central 发布。
 
 ## 快速接入
 
